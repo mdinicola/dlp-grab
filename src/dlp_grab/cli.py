@@ -1,27 +1,40 @@
 from pathlib import Path
-import argparse
+from typing import Annotated
+import typer
 import yt_dlp
 
-def parse_args() -> argparse.Namespace:
-  parser = argparse.ArgumentParser()
-  parser.add_argument("url", help="The url of the video to download")
+from .config import resolve_config_profile
 
-  return parser.parse_args()
+app = typer.Typer()
 
-def main() -> None:
-    args = parse_args()
+@app.command()
+def main(
+    url: Annotated[
+        str, typer.Option("--url", "-u", help="Url to download")
+    ],
+    profile: Annotated[
+        str, typer.Option("--profile", "-p", help="Config profile to use")
+    ] = "default",
+    format: Annotated[
+        str, typer.Option("--format", "-f", help="Format to use for downloading")
+    ] = None,
+) -> None:
+    
+    config = resolve_config_profile(profile, format=format)
 
     project_root = next(
         p for p in Path(__file__).resolve().parents if (p / 'pyproject.toml').exists()
     )
 
     output_dir = project_root / 'output'
-    url = args.url
 
     ydl_opts = {
         "paths": { "home": str(output_dir) },
-        "format": "bv*[vcodec^=avc1]+ba[ext=m4a]/b[ext=mp4]",
+        "format": config.format
     }
+
+    if config.cookiesfrombrowser is not None:
+        ydl_opts["cookiesfrombrowser"] = config.cookiesfrombrowser 
 
     print(f"Downloading {url} to {output_dir}")
 
@@ -34,4 +47,4 @@ def main() -> None:
         print(f"Download failed with exit code: {exit_code}")
 
 if __name__ == "__main__":
-  main()
+  app()
