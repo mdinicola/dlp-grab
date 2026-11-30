@@ -5,7 +5,7 @@ import yt_dlp
 
 from .config import resolve_config_profile
 
-app = typer.Typer()
+app = typer.Typer(add_completion=False)
 
 @app.command()
 def main(
