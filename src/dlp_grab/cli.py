@@ -18,9 +18,12 @@ def main(
     format: Annotated[
         str, typer.Option("--format", "-f", help="Format to use for downloading")
     ] = None,
+    merge_output_format: Annotated[
+        str, typer.Option("--merge-output-format", "-m", help="Format for the downloaded file")
+    ] = None,
 ) -> None:
     
-    config = resolve_config_profile(profile, format=format)
+    config = resolve_config_profile(profile, format=format, merge_output_format=merge_output_format)
 
     project_root = next(
         p for p in Path(__file__).resolve().parents if (p / 'pyproject.toml').exists()
@@ -30,7 +33,8 @@ def main(
 
     ydl_opts = {
         "paths": { "home": str(output_dir) },
-        "format": config.format
+        "format": config.format,
+        "merge_output_format": config.merge_output_format
     }
 
     if config.cookies_from_browser is not None:

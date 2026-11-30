@@ -6,6 +6,7 @@ BrowserCookies = tuple[str, str | None, str | None, str | None]
 @dataclass(frozen=True)
 class ConfigProfile:
     format: str = "bv*[vcodec^=avc1]+ba[ext=m4a]/b[ext=mp4]"
+    merge_output_format: str = "mp4"
     cookies_from_browser: BrowserCookies | None = None
 
 
