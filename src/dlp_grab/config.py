@@ -12,12 +12,12 @@ class ConfigProfile:
 
 class Profile(StrEnum):
     DEFAULT = "default"
-    DEFAULT_FIREFOX = "default_firefox"
+    FIREFOX = "firefox"
 
 
 PROFILES: dict[Profile, ConfigProfile] = {
     Profile.DEFAULT: ConfigProfile(),
-    Profile.DEFAULT_FIREFOX: ConfigProfile(
+    Profile.FIREFOX: ConfigProfile(
         cookies_from_browser = ("firefox", None, None, None)
     )
 }
