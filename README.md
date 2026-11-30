@@ -1,5 +1,12 @@
 # dlp-grab
 
+> [!IMPORTANT]
+> **Project discontinued**: Originally conceived to simplify yt-dlp downloads through reusable profiles and configurable defaults. 
+> 
+> Further investigation revealed that yt-dlp's native configuration files and aliases already meet these requirements.
+
+---
+
 A Python CLI wrapper for yt-dlp that simplifies video downloads using preset format options.
 
 ## Requirements
