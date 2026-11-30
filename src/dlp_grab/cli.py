@@ -33,8 +33,8 @@ def main(
         "format": config.format
     }
 
-    if config.cookiesfrombrowser is not None:
-        ydl_opts["cookiesfrombrowser"] = config.cookiesfrombrowser 
+    if config.cookies_from_browser is not None:
+        ydl_opts["cookiesfrombrowser"] = config.cookies_from_browser 
 
     print(f"Downloading {url} to {output_dir}")
 

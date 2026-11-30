@@ -6,7 +6,7 @@ BrowserCookies = tuple[str, str | None, str | None, str | None]
 @dataclass(frozen=True)
 class ConfigProfile:
     format: str = "bv*[vcodec^=avc1]+ba[ext=m4a]/b[ext=mp4]"
-    cookiesfrombrowser: BrowserCookies | None = None
+    cookies_from_browser: BrowserCookies | None = None
 
 
 class Profile(StrEnum):
@@ -17,7 +17,7 @@ class Profile(StrEnum):
 PROFILES: dict[Profile, ConfigProfile] = {
     Profile.DEFAULT: ConfigProfile(),
     Profile.DEFAULT_FIREFOX: ConfigProfile(
-        cookiesfrombrowser = ("firefox", None, None, None)
+        cookies_from_browser = ("firefox", None, None, None)
     )
 }
 
