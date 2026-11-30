@@ -10,7 +10,7 @@ app = typer.Typer(add_completion=False)
 @app.command()
 def main(
     url: Annotated[
-        str, typer.Option("--url", "-u", help="Url to download")
+        list[str], typer.Option("--url", "-u", help="Url to download. Can be listed multiple times to download more than one video at a time.")
     ],
     profile: Annotated[
         str, typer.Option("--profile", "-p", help="Config profile to use")
@@ -38,13 +38,11 @@ def main(
     }
 
     if config.cookies_from_browser is not None:
-        ydl_opts["cookiesfrombrowser"] = config.cookies_from_browser 
-
-    print(f"Downloading {url} to {output_dir}")
+        ydl_opts["cookiesfrombrowser"] = config.cookies_from_browser
 
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            ydl.download([url])
+            ydl.download(url)
         typer.secho("Download complete!", fg=typer.colors.GREEN, bold=True)
     except (KeyboardInterrupt, typer.Exit):
         raise
