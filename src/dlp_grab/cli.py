@@ -42,13 +42,16 @@ def main(
 
     print(f"Downloading {url} to {output_dir}")
 
-    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        exit_code = ydl.download([url])
-
-    if exit_code == 0:
-        print("Download complete!")
-    else:
-        print(f"Download failed with exit code: {exit_code}")
+    try:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            ydl.download([url])
+        typer.secho("Download complete!", fg=typer.colors.GREEN, bold=True)
+    except (KeyboardInterrupt, typer.Exit):
+        raise
+    except Exception as e:
+        error_msg = "Download Failed"
+        typer.secho(f"Error: {error_msg}", fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=1)
 
 if __name__ == "__main__":
   app()
